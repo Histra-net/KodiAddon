@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.histra" name="histra.net" version="0.1.0" provider-name="histra.net">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.python.script" library="script.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Scrobble what you watch in Kodi to histra.net</summary>
+    <summary lang="cs_CZ">Posílá do histra.net, co sledujete v Kodi</summary>
+    <description lang="en_GB">Automatically sends playback (start, pause, progress, stop) of movies and episodes to histra.net, so your watch history and Continue Watching stay up to date. Requires a personal API token from histra.net (Settings → API).</description>
+    <description lang="cs_CZ">Automaticky posílá přehrávání filmů a epizod (start, pauza, průběh, stop) do histra.net, aby byla aktuální historie i rozkoukané. Potřebuje osobní API token z histra.net (Nastavení → API).</description>
+    <platform>all</platform>
+    <website>https://histra.net</website>
+    <source>https://github.com/Histra-net/KodiAddon</source>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+  </extension>
+</addon>

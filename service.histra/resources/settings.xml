@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings>
+  <category label="32000">
+    <setting id="api_token" type="text" label="32001" option="hidden" default=""/>
+    <setting id="test_connection" type="action" label="32002" action="RunScript(service.histra,test)"/>
+    <setting id="base_url" type="text" label="32003" default="https://histra.net"/>
+  </category>
+  <category label="32010">
+    <setting id="scrobble_movies" type="bool" label="32011" default="true"/>
+    <setting id="scrobble_episodes" type="bool" label="32012" default="true"/>
+    <setting id="progress_interval" type="slider" label="32013" default="60" range="15,15,300" option="int"/>
+    <setting id="notify" type="bool" label="32014" default="false"/>
+    <setting id="debug" type="bool" label="32015" default="false"/>
+  </category>
+</settings>

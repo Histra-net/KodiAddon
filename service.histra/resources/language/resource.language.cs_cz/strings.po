@@ -1,0 +1,77 @@
+# Kodi Media Center language file
+# Addon Name: histra.net
+# Addon id: service.histra
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: cs_CZ\n"
+
+msgctxt "#32000"
+msgid "Account"
+msgstr "Účet"
+
+msgctxt "#32001"
+msgid "API token (hst_…)"
+msgstr "API token (hst_…)"
+
+msgctxt "#32002"
+msgid "Test connection"
+msgstr "Otestovat připojení"
+
+msgctxt "#32003"
+msgid "Server URL"
+msgstr "Adresa serveru"
+
+msgctxt "#32010"
+msgid "Scrobbling"
+msgstr "Odesílání"
+
+msgctxt "#32011"
+msgid "Scrobble movies"
+msgstr "Odesílat filmy"
+
+msgctxt "#32012"
+msgid "Scrobble episodes"
+msgstr "Odesílat epizody"
+
+msgctxt "#32013"
+msgid "Progress update interval (seconds)"
+msgstr "Interval průběhu (sekundy)"
+
+msgctxt "#32014"
+msgid "Show notification when a title is sent"
+msgstr "Zobrazit oznámení při odeslání titulu"
+
+msgctxt "#32015"
+msgid "Debug logging"
+msgstr "Podrobné logování"
+
+msgctxt "#32100"
+msgid "Connected as %s"
+msgstr "Připojeno jako %s"
+
+msgctxt "#32101"
+msgid "API token is missing. Create one on histra.net in Settings → API."
+msgstr "Chybí API token. Vytvořte ho na histra.net v Nastavení → API."
+
+msgctxt "#32102"
+msgid "API token was rejected. Check it in the add-on settings."
+msgstr "API token byl odmítnut. Zkontrolujte ho v nastavení doplňku."
+
+msgctxt "#32103"
+msgid "histra.net is not reachable."
+msgstr "histra.net není dostupný."
+
+msgctxt "#32104"
+msgid "Now scrobbling: %s"
+msgstr "Odesílám: %s"
+
+msgctxt "#32105"
+msgid "Marked as watched: %s"
+msgstr "Označeno jako zhlédnuté: %s"
+
+msgctxt "#32106"
+msgid "Title not found on histra.net: %s"
+msgstr "Titul na histra.net nenalezen: %s"
+

@@ -1,0 +1,77 @@
+# Kodi Media Center language file
+# Addon Name: histra.net
+# Addon id: service.histra
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "Account"
+msgstr ""
+
+msgctxt "#32001"
+msgid "API token (hst_…)"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Test connection"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Server URL"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Scrobbling"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Scrobble movies"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Scrobble episodes"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Progress update interval (seconds)"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Show notification when a title is sent"
+msgstr ""
+
+msgctxt "#32015"
+msgid "Debug logging"
+msgstr ""
+
+msgctxt "#32100"
+msgid "Connected as %s"
+msgstr ""
+
+msgctxt "#32101"
+msgid "API token is missing. Create one on histra.net in Settings → API."
+msgstr ""
+
+msgctxt "#32102"
+msgid "API token was rejected. Check it in the add-on settings."
+msgstr ""
+
+msgctxt "#32103"
+msgid "histra.net is not reachable."
+msgstr ""
+
+msgctxt "#32104"
+msgid "Now scrobbling: %s"
+msgstr ""
+
+msgctxt "#32105"
+msgid "Marked as watched: %s"
+msgstr ""
+
+msgctxt "#32106"
+msgid "Title not found on histra.net: %s"
+msgstr ""
+
