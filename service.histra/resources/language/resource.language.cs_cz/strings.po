@@ -75,3 +75,46 @@ msgctxt "#32106"
 msgid "Title not found on histra.net: %s"
 msgstr "Titul na histra.net nenalezen: %s"
 
+msgctxt "#32110"
+msgid "Synchronization"
+msgstr "Synchronizace"
+
+msgctxt "#32111"
+msgid "Two-way sync of the library with histra.net"
+msgstr "Obousměrná synchronizace knihovny s histra.net"
+
+msgctxt "#32112"
+msgid "Mark as watched in Kodi what is watched on histra.net"
+msgstr "Označit v Kodi jako zhlédnuté, co je zhlédnuté na histra.net"
+
+msgctxt "#32113"
+msgid "Resume points from Continue Watching on histra.net"
+msgstr "Pozice pro pokračování z rozkoukaných na histra.net"
+
+msgctxt "#32114"
+msgid "Send watched from the Kodi library to histra.net"
+msgstr "Posílat zhlédnuté z knihovny Kodi na histra.net"
+
+msgctxt "#32115"
+msgid "Sync interval (hours, 0 = only on start and after library update)"
+msgstr "Interval synchronizace (hodiny, 0 = jen po startu a po aktualizaci knihovny)"
+
+msgctxt "#32116"
+msgid "Sync now"
+msgstr "Synchronizovat nyní"
+
+msgctxt "#32120"
+msgid "Synchronizing…"
+msgstr "Synchronizuji…"
+
+msgctxt "#32121"
+msgid "Sync done: %d to Kodi, %d to histra.net"
+msgstr "Synchronizace hotová: %d do Kodi, %d na histra.net"
+
+msgctxt "#32122"
+msgid "Synchronization failed."
+msgstr "Synchronizace selhala."
+
+msgctxt "#32124"
+msgid "Synchronization is already running."
+msgstr "Synchronizace už běží."

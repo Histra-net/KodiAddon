@@ -3,8 +3,9 @@
 **Stažení:** nejnovější verze v [Releases](https://github.com/Histra-net/KodiAddon/releases/latest).
 
 Služba pro Kodi, která automaticky posílá do [histra.net](https://histra.net),
-co právě sledujete. Plní se tak historie sledování a rozkoukané filmy
-a epizody. Funguje na Kodi 19 (Matrix) a novějších.
+co právě sledujete, a synchronizuje knihovnu oběma směry. Plní se tak historie
+sledování a rozkoukané filmy a epizody a Kodi ví, co jste viděli jinde.
+Funguje na Kodi 19 (Matrix) a novějších.
 
 ## Instalace
 
@@ -68,6 +69,26 @@ O tom, zda je titul zhlédnutý, rozhoduje histra.net podle prahu uživatele
   nezná, se neposílají.
 - Položky bez jakéhokoli id (domácí videa, živé TV) se ignorují.
 
+## Obousměrná synchronizace
+
+Běží minutu po startu Kodi, po každé aktualizaci knihovny a pak v intervalu
+(výchozí 6 hodin; během přehrávání se odkládá). Ručně: nastavení doplňku →
+**Synchronizovat nyní**.
+
+| Směr | Co se přenese | Endpoint |
+|---|---|---|
+| histra → Kodi | zhlédnuté filmy a epizody se v knihovně označí jako zhlédnuté | `GET /api/v1/tracking/history` |
+| histra → Kodi | rozkoukané dostanou pozici pro pokračování (jen když ji Kodi nemá) | `GET /api/v1/scrobble/continue`, `/scrobble/episodes/continue` |
+| Kodi → histra | zhlédnuté z knihovny, které histra ještě nemá | `POST /api/v1/sync/watched` |
+
+- Párování: film podle tmdb/imdb, epizoda podle id seriálu + série a dílu.
+- `POST /api/v1/sync/watched` hlásí stav, ne nové přehrání — opakovaná
+  synchronizace nepřidává zhlédnutí do historie.
+- Synchronizace jen **přidává**. Zrušení zhlédnutí se nepřenáší (nejde
+  poznat, jestli titul někdo odznačil, nebo ho druhá strana ještě nemá),
+  odznačte ho na obou stranách.
+- Každý směr jde v nastavení vypnout.
+
 ## Nastavení
 
 | Volba | Výchozí | Popis |
@@ -77,6 +98,9 @@ O tom, zda je titul zhlédnutý, rozhoduje histra.net podle prahu uživatele
 | Odesílat filmy / epizody | zapnuto | Vypnutím se daný typ neposílá |
 | Interval průběhu | 60 s | Jak často se během přehrávání posílá průběh (15–300 s) |
 | Oznámení | vypnuto | Oznámení „Odesílám…“ a „Označeno jako zhlédnuté“ |
+| Obousměrná synchronizace | zapnuto | Hlavní vypínač synchronizace knihovny |
+| Označit v Kodi zhlédnuté / Pozice z rozkoukaných / Posílat zhlédnuté z Kodi | zapnuto | Jednotlivé směry |
+| Interval synchronizace | 6 h | 0 = jen po startu a po aktualizaci knihovny |
 | Podrobné logování | vypnuto | Každý scrobble do `kodi.log` |
 
 ## Chování při chybách
@@ -97,5 +121,6 @@ service.histra/
   resources/lib/api.py      HTTP klient (jen standardní knihovna)
   resources/lib/media.py    zjištění titulu a id přes JSON-RPC
   resources/lib/player.py   události xbmc.Player → scrobble (fronta, 1 vlákno)
-  resources/lib/service.py  hlavní smyčka
+  resources/lib/sync.py     obousměrná synchronizace knihovny
+  resources/lib/service.py  hlavní smyčka + plánovač synchronizace
 ```

@@ -44,6 +44,22 @@ class HistraClient(object):
         """POST /api/v1/scrobble — start / pause / stop s průběhem v procentech."""
         return self._call("POST", "/api/v1/scrobble", body)
 
+    def history(self, kind, limit, offset):
+        """GET /api/v1/tracking/history — zhlédnuté (kind movie / episode), nejnovější první."""
+        return self._call("GET", "/api/v1/tracking/history?kind=%s&limit=%d&offset=%d" % (kind, limit, offset))
+
+    def continue_movies(self, limit, offset):
+        """GET /api/v1/scrobble/continue — rozkoukané filmy."""
+        return self._call("GET", "/api/v1/scrobble/continue?limit=%d&offset=%d" % (limit, offset))
+
+    def continue_episodes(self, limit, offset):
+        """GET /api/v1/scrobble/episodes/continue — rozkoukané epizody (id seriálu + SxE)."""
+        return self._call("GET", "/api/v1/scrobble/episodes/continue?limit=%d&offset=%d" % (limit, offset))
+
+    def sync_watched(self, movies, episodes):
+        """POST /api/v1/sync/watched — stav knihovny; opakované volání nepřidává zhlédnutí."""
+        return self._call("POST", "/api/v1/sync/watched", {"movies": movies, "episodes": episodes})
+
     def _call(self, method, path, body=None):
         if not self.token:
             raise AuthError("missing token")

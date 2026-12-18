@@ -4,7 +4,7 @@ import sys
 
 import xbmcgui
 
-from resources.lib import api, kodiutil
+from resources.lib import api, kodiutil, sync
 
 
 def test_connection():
@@ -19,6 +19,18 @@ def test_connection():
         xbmcgui.Dialog().ok("histra.net", kodiutil.tr(32103))
 
 
+def sync_now():
+    dialog = xbmcgui.DialogProgressBG()
+    dialog.create("histra.net", kodiutil.tr(32120))
+    try:
+        sync.run_guarded(report=lambda percent, text: dialog.update(percent, "histra.net", text))
+    finally:
+        dialog.close()
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "test":
+    action = sys.argv[1] if len(sys.argv) > 1 else ""
+    if action == "test":
         test_connection()
+    elif action == "sync":
+        sync_now()

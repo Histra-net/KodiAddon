@@ -5,6 +5,14 @@
     <setting id="test_connection" type="action" label="32002" action="RunScript(service.histra,test)"/>
     <setting id="base_url" type="text" label="32003" default="https://histra.net"/>
   </category>
+  <category label="32110">
+    <setting id="sync_enabled" type="bool" label="32111" default="true"/>
+    <setting id="sync_pull_watched" type="bool" label="32112" default="true" enable="eq(-1,true)"/>
+    <setting id="sync_pull_progress" type="bool" label="32113" default="true" enable="eq(-2,true)"/>
+    <setting id="sync_push_watched" type="bool" label="32114" default="true" enable="eq(-3,true)"/>
+    <setting id="sync_interval_hours" type="slider" label="32115" default="6" range="0,1,48" option="int" enable="eq(-4,true)"/>
+    <setting id="sync_now" type="action" label="32116" action="RunScript(service.histra,sync)"/>
+  </category>
   <category label="32010">
     <setting id="scrobble_movies" type="bool" label="32011" default="true"/>
     <setting id="scrobble_episodes" type="bool" label="32012" default="true"/>
